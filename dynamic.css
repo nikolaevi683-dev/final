@@ -1,0 +1,102 @@
+/* Ncap · dynamic.css — «Aurora Pulse»: живой тёмный неон, движущийся фон, светящиеся границы.
+   Подключается ПОСЛЕ style.css. Логику не трогает. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  --display:"Space Grotesk","Onest",system-ui,sans-serif;--mono:"Space Grotesk","Onest",system-ui,sans-serif;--r:26px;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --bg:#05060f;--surface:#12142a;--surface-2:#1a1d3b;--surface-3:#252a52;
+  --text:#f1f3ff;--muted:#8a90b8;--line:rgba(160,170,255,.10);--line-hi:rgba(160,170,255,.22);
+  --accent:#8b6cff;--accent-2:#22d3ee;--on-accent:#fff;--profit:#2ff2a6;--loss:#ff4d7d;--warn:#ffc857;--on-solid:#04120c;
+  --glow-1:rgba(124,92,255,.55);--glow-2:rgba(34,211,238,.38);
+  --grad:linear-gradient(120deg,var(--accent),var(--accent-2));
+}
+html.light-theme{
+  --bg:#eef0ff;--surface:#fff;--surface-2:#e8ebff;--surface-3:#d9defa;
+  --text:#0e1033;--muted:#5f6692;--line:rgba(60,70,160,.10);--line-hi:rgba(60,70,160,.22);
+  --accent:#5b3df5;--accent-2:#06b6d4;--profit:#00b37a;--loss:#e5336b;
+  --glow-1:rgba(110,80,255,.30);--glow-2:rgba(6,182,212,.28);
+}
+html{background:var(--bg)}
+body{font-family:"Onest",system-ui,sans-serif}
+h1,h2,.wordmark{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
+.wordmark{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent!important;font-size:22px;animation:none!important}
+
+/* ---------- живой фон ---------- */
+html .aura,html .bg-art{display:block!important}
+.aura i{filter:blur(60px);opacity:1;animation:auraMove 18s ease-in-out infinite alternate}
+.aura i:last-child{animation-duration:23s}
+@keyframes auraMove{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(8vmax,6vmax,0) scale(1.15)}100%{transform:translate3d(-6vmax,10vmax,0) scale(.95)}}
+.bg-art{opacity:.22;animation:none}
+.bg-art .trend{stroke:var(--accent-2);stroke-dasharray:4 6;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-60}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 55% at 50% 0%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 0%,#000,transparent);
+  animation:gridSlide 9s linear infinite}
+@keyframes gridSlide{to{background-position:0 44px,44px 0}}
+.topbar{margin:0 -18px;padding-left:18px;padding-right:18px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s,height .3s var(--ease)}
+body.scrolled .topbar{background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* ---------- карточки: стекло + бегущая светящаяся граница ---------- */
+:is(.card,.settings-card,.account-section,.rules-section,.calendar-section,.an-sub,.an-plan,.an-score,.pf-card,.pf-position,.home-card,.hero,#tradeDetails .details-card){
+  position:relative;border-radius:var(--r);background:color-mix(in srgb,var(--surface) 70%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 20px 40px -26px #000}
+:is(.card,.settings-card,.calendar-section,.an-plan,.an-score,.pf-card,.pf-position,.home-card,.hero)::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 62%,var(--accent) 80%,var(--accent-2) 92%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 6s linear infinite;opacity:.9}
+.card:nth-child(2n)::before{animation-duration:8s}
+@keyframes spin{to{--ang:360deg}}
+
+/* ---------- главный итог ---------- */
+.hero{padding:26px 22px 22px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent-2) 12%,transparent))}
+.hero::after{display:block!important;right:-30px;top:-40px;width:220px;height:220px;
+  background:radial-gradient(closest-side,var(--glow-2),transparent);animation:breathe 6s ease-in-out infinite alternate}
+.hero strong{font-size:clamp(40px,13vw,60px);letter-spacing:-.04em;font-weight:700;background:linear-gradient(100deg,var(--text) 30%,var(--accent-2),var(--text) 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+.hero strong.pos{background-image:linear-gradient(100deg,var(--profit) 25%,#b9ffe5,var(--profit) 75%)}
+.hero strong.neg{background-image:linear-gradient(100deg,var(--loss) 25%,#ffc2d4,var(--loss) 75%)}
+@keyframes shine{to{background-position:-220% 0}}
+.hero-label,.group-title{letter-spacing:.14em}
+
+/* ---------- календарь ---------- */
+.calendar-day{border-radius:14px;transition:transform .25s var(--spring),box-shadow .25s}
+.calendar-day:not(.empty-day):hover{transform:translateY(-3px) scale(1.06)}
+.calendar-day.profit{background:linear-gradient(160deg,color-mix(in srgb,var(--profit) 38%,transparent),color-mix(in srgb,var(--profit) 12%,transparent));box-shadow:0 8px 18px -10px var(--profit)}
+.calendar-day.loss{background:linear-gradient(160deg,color-mix(in srgb,var(--loss) 38%,transparent),color-mix(in srgb,var(--loss) 12%,transparent));box-shadow:0 8px 18px -10px var(--loss)}
+.calendar-day.today{box-shadow:0 0 0 1.5px var(--accent),0 0 18px -2px var(--accent);animation:todayPulse 2.2s ease-in-out infinite}
+@keyframes todayPulse{50%{box-shadow:0 0 0 1.5px var(--accent-2),0 0 26px 0 var(--accent-2)}}
+
+/* ---------- кнопки, поля ---------- */
+:is(.add-button,.save-button,.an-go,.an-pill){position:relative;overflow:hidden;background:var(--grad);color:var(--on-accent);box-shadow:0 16px 30px -14px var(--accent);transition:transform .25s var(--spring),box-shadow .25s}
+:is(.add-button,.save-button,.an-go)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+:is(.add-button,.save-button,.an-go):active{transform:scale(.96)}
+input,textarea,select{background:color-mix(in srgb,var(--surface-2) 80%,transparent);border-radius:16px}
+input:focus,textarea:focus,select:focus{box-shadow:inset 0 0 0 1.5px var(--accent-2),0 0 0 5px color-mix(in srgb,var(--accent-2) 18%,transparent)}
+.period-selector .period-button.active{color:var(--accent-2);box-shadow:inset 0 -2px 0 var(--accent-2)!important}
+
+/* ---------- нижняя навигация и «+» ---------- */
+.bottom-nav{background:color-mix(in srgb,var(--surface) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  border-radius:32px;box-shadow:inset 0 0 0 1px var(--line-hi),0 20px 44px -18px #000,0 0 40px -18px var(--accent)}
+.nav-ind{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 38%,transparent),color-mix(in srgb,var(--accent-2) 26%,transparent));box-shadow:0 0 22px -4px var(--accent);border-radius:26px}
+.bottom-nav .nav-button.active{color:var(--text)}
+.bottom-nav .nav-button.active .ico{color:var(--accent-2);filter:drop-shadow(0 0 6px var(--accent-2))}
+.fab{background:var(--grad);box-shadow:0 0 0 6px var(--bg),0 0 34px -2px var(--accent)}
+.fab-ring{inset:-5px;border:0;background:conic-gradient(from var(--ang),var(--accent),var(--accent-2),var(--accent));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:spin 3s linear infinite!important;opacity:1}
+
+/* ---------- появление ---------- */
+.app>div:not(.hidden):not(.bottom-nav):not(.modal)>*{animation:rise .7s var(--ease) both}
+.app>div:not(.hidden)>*:nth-child(2){animation-delay:.06s}.app>div:not(.hidden)>*:nth-child(3){animation-delay:.12s}
+.app>div:not(.hidden)>*:nth-child(4){animation-delay:.18s}.app>div:not(.hidden)>*:nth-child(5){animation-delay:.24s}
+.app>div:not(.hidden)>*:nth-child(n+6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes breathe{to{transform:scale(1.25);opacity:.75}}
+
+/* ---------- прожектор под пальцем на главной карточке (--mx/--my ставит motion.js) ---------- */
+.hero{background-image:radial-gradient(260px circle at var(--mx,80%) var(--my,0%),color-mix(in srgb,var(--accent-2) 30%,transparent),transparent 70%),linear-gradient(150deg,color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent-2) 10%,transparent))}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

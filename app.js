@@ -3906,14 +3906,14 @@ function anBuildChecks(id, list) {
 }
 
 function anSyncSegs() {
-    document.querySelectorAll("#analysisPage .an-seg button").forEach(b => {
+    document.querySelectorAll("#analysisPage .an-seg button[data-key]").forEach(b => {
         b.classList.toggle("active", anState[b.dataset.key] === b.dataset.v);
     });
 }
 
 
 function anOnClick(e) {
-    const b = e.target.closest(".an-seg button");
+    const b = e.target.closest(".an-seg button[data-key]");
     if (!b) return;
     const key = b.dataset.key, v = b.dataset.v;
     // направление переключается всегда, остальное можно снять повторным нажатием
